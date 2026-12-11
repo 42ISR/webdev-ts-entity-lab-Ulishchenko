@@ -1,4 +1,5 @@
 import {create} from "axios"
+import type { IParrot, IStrapiResponse } from "../types"
 
 export const API_URL = import.meta.env.VITE_API_URL
 const  API_TOKEN = import.meta.env.VITE_API_TOKEN
@@ -10,8 +11,16 @@ const apiInstance = create({
     },
 
 })
-const getEntity = () => {
-    return 1
+const getParrot = async () => {
+    const res = await apiInstance.get<IStrapiResponse<IParrot>>("/parrots", {
+        params: {
+            populate: "*"
+        }
+    })
+
+
+    console.log(res.data)
+    return res.data
 }
-export const api = { getEnriry }
+export const api = { getParrot }
 
